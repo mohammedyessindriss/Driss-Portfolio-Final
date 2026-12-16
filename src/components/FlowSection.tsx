@@ -73,8 +73,8 @@ export default function FlowSection({
         position: 'relative',
         minHeight: isTbsJe ? '340vh' : '200vh',
         width: '100%',
-        overflow: 'hidden',
-        backgroundColor: backgroundColor,
+        overflow: 'visible',
+        backgroundColor: 'transparent',
       }}
     >
       <div
@@ -85,14 +85,16 @@ export default function FlowSection({
           width: '100%',
           backgroundColor,
           overflow: 'hidden',
+          borderTop: '1px solid rgba(32, 124, 169, 0.1)',
+          boxShadow: '0 -10px 36px rgba(15, 23, 42, 0.06)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'flex-start',
           padding: 'clamp(16px, 4vw, 64px)',
           paddingTop: 'clamp(72px, 8vw, 112px)',
           paddingBottom: 'clamp(48px, 6vw, 80px)',
-          willChange: 'transform',
-          transformOrigin: 'bottom left',
+          transformOrigin: 'top left',
+          backfaceVisibility: 'hidden',
         }}
       >
         {hasGradientTheme && (
@@ -188,15 +190,16 @@ export default function FlowSection({
           }}>
             <motion.h2 
               variants={{
-                hidden: { opacity: 0, filter: 'blur(12px)', letterSpacing: '0em' },
-                visible: { opacity: 1, filter: 'blur(0px)', letterSpacing: '-0.02em', transition: { duration: 1.2, ease: TWEEN_EASE } }
+                hidden: { opacity: 0, y: 24, scale: 0.98 },
+                visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.85, ease: TWEEN_EASE } }
               }}
               style={{
-                willChange: 'transform, opacity, filter',
+                willChange: 'transform, opacity',
                 fontFamily: 'Outfit, sans-serif',
                 fontWeight: 800,
                 fontSize: 'clamp(2.2rem, 9vw, 7.5rem)',
                 lineHeight: 0.88,
+                letterSpacing: '-0.02em',
                 margin: 0,
                 backgroundImage: 'linear-gradient(135deg, #23296b 0%, #207ca9 100%)',
                 WebkitBackgroundClip: 'text',
@@ -428,18 +431,18 @@ export default function FlowSection({
         )}
 
         {children}
-      </div>
 
-      {/* THIN BOTTOM LINE */}
-      <div style={{
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: '1px',
-        background: borderColor,
-        opacity: 0.5,
-      }} />
+        {/* THIN BOTTOM LINE */}
+        <div style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: '1px',
+          background: borderColor,
+          opacity: 0.5,
+        }} />
+      </div>
     </section>
   );
 }

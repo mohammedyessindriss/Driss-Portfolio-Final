@@ -672,7 +672,7 @@ export default function Hero() {
                   rel="noopener noreferrer" 
                   className="card-photo-wrapper group relative block w-full h-full rounded-[24px] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.5)] border border-white/20 transition-all duration-500 hover:scale-[1.03] hover:border-[#207ca9]/50 hover:shadow-[0_0_45px_rgba(32,124,169,0.4)]"
                 >
-                  <img src="https://i.ibb.co/bRJRsMtL/050-A3100-1.jpg" alt="Mohammed Yessin Driss" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                  <img src="https://i.ibb.co/4RZWK5VS/Blue-studio-portrait-with-subtle-hair-refinement.png" alt="Mohammed Yessin Driss" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#23296b]/80 via-transparent to-transparent mix-blend-multiply opacity-90 transition-opacity duration-300 group-hover:opacity-75" />
                   
                   {/* Dynamic Hover LinkedIn Connect Overlay */}

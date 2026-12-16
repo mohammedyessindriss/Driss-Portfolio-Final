@@ -342,6 +342,7 @@ export default function SocialCards({
                     <img
                       src={card.imgUrl}
                       loading="lazy"
+                      decoding="async"
                       alt={card.alt || `Card ${index}`}
                       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -354,8 +355,7 @@ export default function SocialCards({
                     marginTop: '10px',
                     padding: '8px 12px',
                     borderRadius: '10px',
-                    background: 'rgba(255,255,255,0.85)',
-                    backdropFilter: 'blur(8px)',
+                    background: 'rgba(255,255,255,0.95)',
                     border: '1px solid rgba(32,124,169,0.1)',
                     boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
                     flexShrink: 0,

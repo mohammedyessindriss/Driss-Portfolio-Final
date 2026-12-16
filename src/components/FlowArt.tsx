@@ -36,24 +36,55 @@ export default function FlowArt({ children }: FlowArtProps) {
       if (!inner) return;
 
       if (i > 0) {
-        gsap.set(inner, { rotation: 30, transformOrigin: 'bottom left' });
+        gsap.set(inner, {
+          rotation: 10,
+          transformOrigin: 'top left',
+          force3D: true,
+          backfaceVisibility: 'hidden',
+        });
+
+        // Only promote to a dedicated GPU layer right before/during the flip so
+        // 6 giant 200vh-340vh textures don't exhaust VRAM simultaneously.
+        const layerTrigger = ScrollTrigger.create({
+          trigger: section,
+          start: 'top 150%',
+          end: 'top -30%',
+          onEnter: () => { inner.style.willChange = 'transform'; },
+          onEnterBack: () => { inner.style.willChange = 'transform'; },
+          onLeave: () => { inner.style.willChange = 'auto'; },
+          onLeaveBack: () => { inner.style.willChange = 'auto'; },
+        });
+        triggers.push(layerTrigger);
 
         const rotateTrigger = ScrollTrigger.create({
           trigger: section,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
+          start: 'top 85%',
+          fastScrollEnd: true,
           onEnter: () => {
+            inner.style.willChange = 'transform';
             gsap.to(inner, {
               rotation: 0,
-              duration: 1.2,
+              duration: 0.85,
               ease: 'power3.out',
+              force3D: true,
+              overwrite: 'auto',
+              onStart: () => { inner.style.pointerEvents = 'none'; },
+              onComplete: () => {
+                inner.style.pointerEvents = 'auto';
+                inner.style.willChange = 'auto';
+              },
             });
           },
           onLeaveBack: () => {
+            inner.style.willChange = 'transform';
             gsap.to(inner, {
-              rotation: 30,
-              duration: 0.6,
+              rotation: 10,
+              duration: 0.45,
               ease: 'power2.in',
+              force3D: true,
+              overwrite: 'auto',
+              onStart: () => { inner.style.pointerEvents = 'none'; },
+              onComplete: () => { inner.style.pointerEvents = 'auto'; },
             });
             const prevSection = sections[i - 1];
             if (prevSection) {
@@ -65,7 +96,7 @@ export default function FlowArt({ children }: FlowArtProps) {
 
         const hideTrigger = ScrollTrigger.create({
           trigger: section,
-          start: 'top 0%',
+          start: 'top -25%',
           onEnter: () => {
             const prevSection = sections[i - 1];
             if (prevSection) {
@@ -93,31 +124,6 @@ export default function FlowArt({ children }: FlowArtProps) {
           })
         );
       }
-
-      // Blur entrance animation for metrics
-      const metricItems = section.querySelectorAll<HTMLElement>('.flow-metric-item');
-      metricItems.forEach((item, metricIndex) => {
-        gsap.set(item, { autoAlpha: 0, filter: 'blur(12px)', y: 8 });
-
-        const metricTrigger = ScrollTrigger.create({
-          trigger: section,
-          start: 'top 65%',
-          onEnter: () => {
-            gsap.to(item, {
-              autoAlpha: 1,
-              filter: 'blur(0px)',
-              y: 0,
-              duration: 0.65,
-              delay: metricIndex * 0.14,
-              ease: 'power2.out',
-            });
-          },
-          onLeaveBack: () => {
-            gsap.set(item, { autoAlpha: 0, filter: 'blur(12px)', y: 8 });
-          },
-        });
-        triggers.push(metricTrigger);
-      });
     });
 
     ScrollTrigger.refresh();
@@ -131,7 +137,7 @@ export default function FlowArt({ children }: FlowArtProps) {
     <main
       ref={containerRef}
       id="work"
-      style={{ width: '100%', overflowX: 'hidden' }}
+      style={{ width: '100%', overflowX: 'clip' }}
     >
       {children}
     </main>
