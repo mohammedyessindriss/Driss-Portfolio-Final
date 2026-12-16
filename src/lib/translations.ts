@@ -106,6 +106,28 @@ export const translations = {
           { value: "3", label: "Channels built from zero" },
           { value: "Direct", label: "CEO coordination" }
         ]
+      },
+      "fibonacia": {
+        category: "AI-Powered Marketing",
+        role: "Freelance Marketing Manager",
+        tagline: "Leading marketing operations for an EdTech startup and building a reusable AI-powered content workflow through context engineering, brand knowledge bases and specialized AI skills.",
+        metrics: [
+          { value: "4", label: "Specialized AI skills: strategy, competitive intelligence, graphic design and video editing" },
+          { value: "AI Content", label: "Workflow for repeatable, context-driven production" },
+          { value: "In-House", label: "Video production eliminating reliance on external video editors" },
+          { value: "Organic", label: "Momentum restored with strongest recent reach and engagement" }
+        ]
+      },
+      "kamka": {
+        category: "B2B Marketing",
+        role: "Part-Time Marketing Specialist",
+        tagline: "Built the LinkedIn communication strategy from scratch for a B2B technology consultancy, combining technical content creation with automated performance tracking.",
+        metrics: [
+          { value: "600+", label: "LinkedIn followers" },
+          { value: "37K+", label: "LinkedIn impressions" },
+          { value: "2 months", label: "To achieve these results" },
+          { value: "Automated", label: "Performance tracking system" }
+        ]
       }
     },
     brand: {
@@ -140,7 +162,7 @@ export const translations = {
     },
     visual: {
       category: "Creative",
-      spec: "Social Media · 1080 × 1350 & 1080 × 1080",
+      spec: "Social Media · 1080 × 1080",
       title: "The Visual Work",
       subtitle: "Designs, campaigns, and creative executions across multiple brands and platforms.",
       viewPost: "View post"
@@ -270,6 +292,28 @@ export const translations = {
           { value: "3", label: "Canaux construits de zéro" },
           { value: "Direct", label: "Coordination avec le PDG" }
         ]
+      },
+      "fibonacia": {
+        category: "Marketing propulsé par l'IA",
+        role: "Responsable Marketing Freelance",
+        tagline: "Direction des opérations marketing pour une startup EdTech et création d'un workflow de contenu réutilisable propulsé par l'IA grâce à l'ingénierie de contexte, aux bases de connaissances de marque et aux compétences IA spécialisées.",
+        metrics: [
+          { value: "4", label: "Compétences IA spécialisées : stratégie, veille concurrentielle, design graphique et montage vidéo" },
+          { value: "AI Content", label: "Workflow de production répétable et guidée par le contexte" },
+          { value: "In-House", label: "Production vidéo interne supprimant la dépendance aux monteurs externes" },
+          { value: "Organic", label: "Élan organique retrouvé avec une portée et un engagement au plus haut" }
+        ]
+      },
+      "kamka": {
+        category: "Marketing B2B",
+        role: "Spécialiste Marketing à temps partiel",
+        tagline: "Élaboration de la stratégie de communication LinkedIn de zéro pour un cabinet de conseil technologique B2B, alliant création de contenu technique et suivi automatisé des performances.",
+        metrics: [
+          { value: "600+", label: "Abonnés LinkedIn" },
+          { value: "37K+", label: "Impressions LinkedIn" },
+          { value: "2 months", label: "Pour atteindre ces résultats" },
+          { value: "Automated", label: "Système de suivi des performances" }
+        ]
       }
     },
     brand: {
@@ -304,7 +348,7 @@ export const translations = {
     },
     visual: {
       category: "Création",
-      spec: "Réseaux Sociaux · 1080 × 1350 & 1080 × 1080",
+      spec: "Réseaux Sociaux · 1080 × 1080",
       title: "Travail Visuel",
       subtitle: "Designs, campagnes et exécutions créatives à travers plusieurs marques et plateformes.",
       viewPost: "Voir la publication"

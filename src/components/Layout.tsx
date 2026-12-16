@@ -512,6 +512,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Indented Project Tree */}
             <div className="ml-5 sm:ml-7 pl-4 sm:pl-5 border-l-2 border-[#207ca9]/30 flex flex-col gap-1.5 my-1">
               {[
+                { label: 'Fibonacia', onClick: () => scrollToFlowSection('Fibonacia') },
+                { label: 'Kamka Solutions', onClick: () => scrollToFlowSection('Kamka Solutions') },
                 { label: 'TBS Junior Enterprise', onClick: () => scrollToFlowSection('TBS Junior Enterprise') },
                 { label: 'Bume.tn', onClick: () => scrollToFlowSection('Bume.tn') },
                 { label: 'CROKI', onClick: () => scrollToFlowSection('CROKI') },

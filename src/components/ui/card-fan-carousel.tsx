@@ -10,14 +10,14 @@ export interface CardItem {
   downloadName?: string;
   platform?: 'instagram' | 'tiktok' | 'none';
   type?: string;
-  aspectRatio?: 'social' | 'square' | '1:1' | '4:5' | 'presentation' | '16:9' | 'A4' | 'print';
+  aspectRatio?: 'social' | 'square' | '1:1' | '4:5' | 'presentation' | '16:9' | 'A4' | 'print' | '9:16' | 'reel';
   cardWidth?: number;
   cardHeight?: number;
 }
 
 interface SocialCardsProps {
   cards: CardItem[];
-  aspectRatio?: 'social' | 'square' | '1:1' | 'presentation' | '16:9' | '4:5' | 'A4' | 'print';
+  aspectRatio?: 'social' | 'square' | '1:1' | 'presentation' | '16:9' | '4:5' | 'A4' | 'print' | '9:16' | 'reel';
   cardWidth?: number;
   cardHeight?: number;
 }
@@ -92,12 +92,14 @@ export default function SocialCards({
     const isSq = cardAspect === 'square' || cardAspect === '1:1';
     const isPres = cardAspect === 'presentation' || cardAspect === '16:9';
     const isPrint = cardAspect === 'A4' || cardAspect === 'print';
+    const isReel = cardAspect === '9:16' || cardAspect === 'reel';
 
-    const w = card?.cardWidth || cardWidth || (isPres ? 640 : 350);
+    const w = card?.cardWidth || cardWidth || (isPres ? 640 : isReel ? 246 : 350);
     const h = card?.cardHeight || cardHeight || (
       isSq ? w :
       isPres ? Math.round(w * 1080 / 1920) :
       isPrint ? Math.round(w * 3508 / 2480) :
+      isReel ? Math.round(w * 16 / 9) :
       Math.round(w * 1350 / 1080)
     );
     return { w, h };

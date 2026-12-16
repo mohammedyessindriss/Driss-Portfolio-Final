@@ -12,7 +12,86 @@ export const SITE_CONFIG = {
   tel: "tel:+21693276999",
 } as const;
 
-export const PROJECTS = [
+export interface ProjectCreative {
+  img: string;
+  href: string;
+  platform?: 'tiktok' | 'instagram' | 'none';
+  type?: string;
+  alt?: string;
+  aspectRatio?: 'social' | 'square' | '1:1' | '4:5' | 'presentation' | '16:9' | 'A4' | 'print' | '9:16' | 'reel';
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  period: string;
+  role: string;
+  tagline: string;
+  backgroundColor: string;
+  textColor: string;
+  borderColor: string;
+  isLight: boolean;
+  hasGradientTheme: boolean;
+  metrics: { value: string; label: string }[];
+  creatives: ProjectCreative[];
+}
+
+export const PROJECTS: Project[] = [
+  {
+    id: "fibonacia",
+    title: "Fibonacia",
+    category: "AI-Powered Marketing",
+    period: "Dec 2026–Present",
+    role: "Freelance Marketing Manager",
+    tagline: "Leading marketing operations for an EdTech startup and building a reusable AI-powered content workflow through context engineering, brand knowledge bases and specialized AI skills.",
+    backgroundColor: "#FFFFFF",
+    textColor: "#0F0F0F",
+    borderColor: "#E5E7EB",
+    isLight: true,
+    hasGradientTheme: false,
+    metrics: [
+      { value: "4", label: "Specialized AI skills: strategy, competitive intelligence, graphic design and video editing" },
+      { value: "AI Content", label: "Workflow for repeatable, context-driven production" },
+      { value: "In-House", label: "Video production eliminating reliance on external video editors" },
+      { value: "Organic", label: "Momentum restored with strongest recent reach and engagement" },
+    ],
+    creatives: [
+      { img: 'https://i.ibb.co/wZYjHWsc/Fibonacia-Carousel-01-page-0001.jpg', href: 'https://www.instagram.com/p/Dg3EZc_kRdZ/?img_index=1', platform: 'instagram', type: 'Static Post', alt: 'Fibonacia Carousel 1', aspectRatio: '4:5' },
+      { img: 'https://i.ibb.co/BKCPpctf/Screenshot-2026-12-16-233712.png', href: 'https://www.instagram.com/p/Dg5r_M2EWIG/?img_index=1', platform: 'instagram', type: 'Static Post', alt: 'Fibonacia Carousel 2', aspectRatio: '4:5' },
+      { img: 'https://i.ibb.co/hJxjMGrp/Screenshot-2026-12-16-233904.png', href: 'https://www.instagram.com/reel/Dg-nsuYxpgA/', platform: 'instagram', type: 'Video', alt: 'Fibonacia Video', aspectRatio: '9:16' },
+    ],
+  },
+  {
+    id: "kamka",
+    title: "Kamka Solutions",
+    category: "B2B Marketing",
+    period: "Mar 2026–Jun 2026",
+    role: "Part-Time Marketing Specialist",
+    tagline: "Built the LinkedIn communication strategy from scratch for a B2B technology consultancy, combining technical content creation with automated performance tracking.",
+    backgroundColor: "#FFFFFF",
+    textColor: "#0F0F0F",
+    borderColor: "#E5E7EB",
+    isLight: true,
+    hasGradientTheme: true,
+    metrics: [
+      { value: "600+", label: "LinkedIn followers" },
+      { value: "37K+", label: "LinkedIn impressions" },
+      { value: "2 months", label: "To achieve these results" },
+      { value: "Automated", label: "Performance tracking system" },
+    ],
+    creatives: [
+      { img: 'https://i.ibb.co/ZpBXyJLH/Screenshot-2026-06-17-013608.png', href: 'https://www.linkedin.com/posts/kamka_the-architecture-activity-7471184583817023489-WbQD', platform: 'instagram', alt: 'Kamka Design 1' },
+      { img: 'https://i.ibb.co/b5FvzWnD/Screenshot-2026-06-17-013714.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7470037072959922176', platform: 'instagram', alt: 'Kamka Design 2' },
+      { img: 'https://i.ibb.co/Rp3tsBLh/Screenshot-2026-06-17-013800.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7468964911960711169', platform: 'instagram', alt: 'Kamka Design 3' },
+      { img: 'https://i.ibb.co/tPX4bHPK/10th-Post-Kamka.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7463166787321278464', platform: 'instagram', alt: 'Kamka Design 4' },
+      { img: 'https://i.ibb.co/fVz3qDCC/Screenshot-2026-06-17-014020.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7460705580635164673', platform: 'instagram', alt: 'Kamka Design 5' },
+      { img: 'https://i.ibb.co/Vcb7y1MD/Screenshot-2026-06-17-014116.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7454816699846967296', platform: 'instagram', alt: 'Kamka Design 6' },
+      { img: 'https://i.ibb.co/VpNwYXhH/Screenshot-2026-06-17-014202.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7447206616883519488', platform: 'instagram', alt: 'Kamka Design 7' },
+      { img: 'https://i.ibb.co/9km7crcB/Screenshot-2026-06-18-185154.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7473359019823362048', platform: 'instagram', alt: 'Kamka Design 8' },
+      { img: 'https://i.ibb.co/ymFvqfqK/8th-Post-Kamka.png', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7455888805896781824', platform: 'instagram', alt: 'Kamka Design 9' },
+    ],
+  },
   {
     id: "tbs-je",
     title: "TBS Junior Enterprise",
@@ -113,4 +192,4 @@ export const PROJECTS = [
       { img: 'https://i.ibb.co/LdT038TG/Screenshot-2026-06-17-013508.png', href: 'https://www.linkedin.com/posts/export360-decision-export_learning-by-doing-activity-7383430048495878144-A6YM', platform: 'instagram', type: 'Static Post' },
     ],
   },
-] as const;
+];

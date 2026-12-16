@@ -11,6 +11,8 @@ interface Metric {
 
 interface FlowSectionProps {
   isTbsJe?: boolean;
+  wideDescription?: boolean;
+  wideMetrics?: boolean;
   sectionLabel?: string;
   heading?: string;
   number: string;
@@ -25,7 +27,14 @@ interface FlowSectionProps {
   borderColor: string;
   isLight: boolean;
   hasGradientTheme?: boolean;
-  creatives: { img: string; href: string; platform?: 'tiktok' | 'instagram' | 'none'; type?: string }[];
+  creatives: {
+    img: string;
+    href: string;
+    platform?: 'tiktok' | 'instagram' | 'none';
+    type?: string;
+    alt?: string;
+    aspectRatio?: 'social' | 'square' | '1:1' | '4:5' | 'presentation' | '16:9' | 'A4' | 'print' | '9:16' | 'reel';
+  }[];
   children?: React.ReactNode;
 }
 
@@ -33,6 +42,8 @@ const TWEEN_EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function FlowSection({
   isTbsJe,
+  wideDescription,
+  wideMetrics,
   sectionLabel,
   heading,
   number,
@@ -205,7 +216,7 @@ export default function FlowSection({
                 fontWeight: 400,
                 fontSize: 'clamp(17px, 2.4vw, 23px)',
                 color: '#23296b',
-                maxWidth: isTbsJe ? '780px' : '520px',
+                maxWidth: wideDescription ? '920px' : isTbsJe ? '780px' : '520px',
                 lineHeight: 1.65,
                 marginTop: isTbsJe ? '20px' : '32px',
               }}
@@ -300,7 +311,18 @@ export default function FlowSection({
               hidden: {},
               visible: { transition: { staggerChildren: 0.15, delayChildren: 0.4 } } // Delayed per rules (Phase 3 for Standard pages)
             }}
-            style={{ marginTop: '48px', display: 'flex', gap: 'clamp(16px, 4vw, 32px)', flexWrap: 'wrap' }}
+            style={wideMetrics ? {
+              marginTop: '48px',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+              gap: 'clamp(20px, 3vw, 36px) clamp(24px, 4vw, 48px)',
+              maxWidth: '1040px',
+            } : {
+              marginTop: '48px',
+              display: 'flex',
+              gap: 'clamp(16px, 4vw, 32px)',
+              flexWrap: 'wrap',
+            }}
           >
             {metrics.map((metric, i) => (
               <motion.div
@@ -309,7 +331,13 @@ export default function FlowSection({
                   hidden: { opacity: 0, scale: 0.95 },
                   visible: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: TWEEN_EASE } }
                 }}
-                style={{ display: 'flex', flexDirection: 'column', gap: '3px', willChange: 'transform, opacity' }}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '3px',
+                  maxWidth: wideMetrics ? '100%' : '280px',
+                  willChange: 'transform, opacity',
+                }}
               >
                 <div style={{
                   fontFamily: 'Outfit, sans-serif',
@@ -389,10 +417,11 @@ export default function FlowSection({
                 .filter(c => c.img && c.img !== '')
                 .map(c => ({
                   imgUrl: c.img,
-                  alt: 'Creative',
+                  alt: c.alt || 'Creative',
                   linkUrl: c.href !== '#' ? c.href : undefined,
                   platform: (c as any).platform || 'instagram',
                   type: c.type,
+                  aspectRatio: c.aspectRatio,
                 }))}
             />
           </motion.div>

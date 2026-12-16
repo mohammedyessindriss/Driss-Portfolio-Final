@@ -22,9 +22,11 @@ export default function App() {
         {PROJECTS.map((project, i) => (
           <FlowSection
             key={project.id}
-            isTbsJe={i === 0}
+            isTbsJe={project.id === 'tbs-je'}
+            wideDescription={project.id === 'fibonacia' || project.id === 'kamka'}
+            wideMetrics={project.id === 'fibonacia'}
             sectionLabel={t('projects.socialMediaWork')}
-            heading={i === 0 ? t('projects.builtUnderDirection') : undefined}
+            heading={project.id === 'tbs-je' ? t('projects.builtUnderDirection') : undefined}
             number={String(i + 1).padStart(2, '0')}
             title={project.title}
             role={t(`projects.${project.id}.role`)}
@@ -45,7 +47,7 @@ export default function App() {
               type: c.type ? t(`flow.postTypes.${c.type}`) : undefined
             }))}
           >
-            {i === 0 && <BrandGuideline />}
+            {project.id === 'tbs-je' && <BrandGuideline />}
             {project.id === 'skills4trade' && <Skills4TradeDocs />}
           </FlowSection>
         ))}

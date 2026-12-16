@@ -12,17 +12,6 @@ const blockVariants = {
 };
 
 const VISUAL_WORK_CARDS = [
-  // Kamka Social & Campaign Visuals
-  { imgUrl: 'https://i.ibb.co/ZpBXyJLH/Screenshot-2026-06-17-013608.png', linkUrl: 'https://www.linkedin.com/posts/kamka_the-architecture-activity-7471184583817023489-WbQD', platform: 'instagram' as const, alt: 'Kamka Design 1' },
-  { imgUrl: 'https://i.ibb.co/b5FvzWnD/Screenshot-2026-06-17-013714.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7470037072959922176', platform: 'instagram' as const, alt: 'Kamka Design 2' },
-  { imgUrl: 'https://i.ibb.co/Rp3tsBLh/Screenshot-2026-06-17-013800.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7468964911960711169', platform: 'instagram' as const, alt: 'Kamka Design 3' },
-  { imgUrl: 'https://i.ibb.co/tPX4bHPK/10th-Post-Kamka.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7463166787321278464', platform: 'instagram' as const, alt: 'Kamka Design 4' },
-  { imgUrl: 'https://i.ibb.co/fVz3qDCC/Screenshot-2026-06-17-014020.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7460705580635164673', platform: 'instagram' as const, alt: 'Kamka Design 5' },
-  { imgUrl: 'https://i.ibb.co/Vcb7y1MD/Screenshot-2026-06-17-014116.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7454816699846967296', platform: 'instagram' as const, alt: 'Kamka Design 6' },
-  { imgUrl: 'https://i.ibb.co/VpNwYXhH/Screenshot-2026-06-17-014202.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7447206616883519488', platform: 'instagram' as const, alt: 'Kamka Design 7' },
-  { imgUrl: 'https://i.ibb.co/9km7crcB/Screenshot-2026-06-18-185154.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7473359019823362048', platform: 'instagram' as const, alt: 'Kamka Design 8' },
-  { imgUrl: 'https://i.ibb.co/ymFvqfqK/8th-Post-Kamka.png', linkUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7455888805896781824', platform: 'instagram' as const, alt: 'Kamka Design 9' },
-
   // Graphic Design & Artboard Visual Works (1080x1080 Square)
   { imgUrl: 'https://i.ibb.co/JwVkzmQY/Artboard-3-1.png', linkUrl: '#', platform: 'instagram' as const, aspectRatio: 'square' as const, alt: 'Artboard Design 1' },
   { imgUrl: 'https://i.ibb.co/bj9yYChH/Artboard-1-2.png', linkUrl: '#', platform: 'instagram' as const, aspectRatio: 'square' as const, alt: 'Artboard Design 2' },
@@ -132,7 +121,7 @@ export default function VisualWork() {
           color: 'rgba(32,124,169,0.45)',
           textTransform: 'uppercase',
         }}>
-          05 · {t('visual.category')}
+          07 · {t('visual.category')}
         </span>
         <span style={{
           fontFamily: 'Inter, sans-serif',
@@ -179,7 +168,7 @@ export default function VisualWork() {
 
       {/* FAN CAROUSEL WITH SOCIAL POST FEATURES */}
       <div style={{ position: 'relative', zIndex: 1, width: '100%', marginTop: '16px' }}>
-        <SocialCards cards={VISUAL_WORK_CARDS} />
+        <SocialCards aspectRatio="square" cards={VISUAL_WORK_CARDS} />
       </div>
 
       {/* PRESENTATION MATERIALS */}
