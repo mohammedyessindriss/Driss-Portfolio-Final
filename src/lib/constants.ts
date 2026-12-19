@@ -60,6 +60,8 @@ export const PROJECTS: Project[] = [
       { img: 'https://i.ibb.co/wZYjHWsc/Fibonacia-Carousel-01-page-0001.jpg', href: 'https://www.instagram.com/p/Dg3EZc_kRdZ/?img_index=1', platform: 'instagram', type: 'Static Post', alt: 'Fibonacia Carousel 1', aspectRatio: '4:5' },
       { img: 'https://i.ibb.co/BKCPpctf/Screenshot-2026-12-16-233712.png', href: 'https://www.instagram.com/p/Dg5r_M2EWIG/?img_index=1', platform: 'instagram', type: 'Static Post', alt: 'Fibonacia Carousel 2', aspectRatio: '4:5' },
       { img: 'https://i.ibb.co/hJxjMGrp/Screenshot-2026-12-16-233904.png', href: 'https://www.instagram.com/reel/Dg-nsuYxpgA/', platform: 'instagram', type: 'Video', alt: 'Fibonacia Video', aspectRatio: '9:16' },
+      { img: 'https://i.ibb.co/Hpzt7Zhj/Screenshot-2026-12-19-222627.png', href: 'https://www.instagram.com/reel/DhGizCuRiP5/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==', platform: 'instagram', type: 'Video', alt: 'Fibonacia Video 2', aspectRatio: '9:16' },
+      { img: 'https://i.ibb.co/qYwCmrPr/Screenshot-2026-12-19-222652.png', href: 'https://www.instagram.com/reel/DhJDDQloHMY/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==', platform: 'instagram', type: 'Video', alt: 'Fibonacia Video 3', aspectRatio: '9:16' },
     ],
   },
   {
