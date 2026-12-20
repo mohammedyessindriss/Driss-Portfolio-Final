@@ -173,7 +173,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "skills4trade",
-    title: "Skills4Trade",
+    title: "Export360",
     category: "SaaS Marketing",
     period: "Jun–Aug 2025",
     role: "Digital Marketing Associate",

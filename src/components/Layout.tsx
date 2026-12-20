@@ -517,7 +517,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 { label: 'TBS Junior Enterprise', onClick: () => scrollToFlowSection('TBS Junior Enterprise') },
                 { label: 'Bume.tn', onClick: () => scrollToFlowSection('Bume.tn') },
                 { label: 'CROKI', onClick: () => scrollToFlowSection('CROKI') },
-                { label: 'Skills4Trade', onClick: () => scrollToFlowSection('Skills4Trade') },
+                { label: 'Export360', onClick: () => scrollToFlowSection('Export360') },
                 { label: t('visual.title'), onClick: () => scrollToVisualWork() }
               ].map(sub => (
                 <button
